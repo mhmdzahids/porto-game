@@ -22,7 +22,11 @@ export function FeaturedProjects({ projects, onSelectProject }: FeaturedProjects
   };
 
   return (
-    <section id="projects" aria-label="Featured Projects" className="w-full scroll-mt-14">
+    <section
+      id="projects"
+      aria-label="Featured Projects"
+      className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pb-8 sm:pb-10 md:pb-12 scroll-mt-14"
+    >
       {projects.map((project, idx) => {
         const isFirst = idx === 0;
         const isPanorama = Boolean(project.panorama);
@@ -34,15 +38,11 @@ export function FeaturedProjects({ projects, onSelectProject }: FeaturedProjects
         return (
           <article
             key={project.id}
-            className={`group relative w-full ${
-              hasVideo
-                ? 'min-h-[380px] sm:min-h-[540px] md:min-h-[700px]'
-                : 'min-h-[440px] sm:min-h-[540px] md:min-h-[700px]'
-            } flex items-end overflow-hidden ${
-              isFirst ? '' : '-mt-6 sm:-mt-12 md:-mt-20'
+            className={`group relative w-full min-h-[360px] sm:min-h-[460px] md:min-h-[600px] flex items-end overflow-hidden ${
+              isFirst ? '' : '-mt-6 sm:-mt-10 md:-mt-14'
             }`}
           >
-            {/* Full-Width Project Visual: Video, 360° Panorama, Auto-Sliding Carousel, or Static Render */}
+            {/* Contained Project Visual: Video, 360° Panorama, Auto-Sliding Carousel, or Static Render */}
             {project.video ? (
               <div className="absolute inset-0 w-full h-full">
                 <ProjectVideo
@@ -102,13 +102,13 @@ export function FeaturedProjects({ projects, onSelectProject }: FeaturedProjects
                 aria-hidden="true"
                 className={`pointer-events-none absolute inset-x-0 top-0 ${
                   hasVideo
-                    ? 'h-16 sm:h-20 md:h-28 bg-gradient-to-b from-[#171717] via-[#171717]/45 to-transparent'
-                    : 'h-20 sm:h-28 md:h-40 bg-gradient-to-b from-[#171717] via-[#171717]/60 to-transparent'
+                    ? 'h-16 sm:h-20 md:h-28 bg-gradient-to-b from-[#171717] via-[#171717]/50 to-transparent'
+                    : 'h-20 sm:h-24 md:h-36 bg-gradient-to-b from-[#171717] via-[#171717]/60 to-transparent'
                 }`}
               />
             )}
 
-            {/* Soft Bottom Blur Strip for Seamless Canvas Transition */}
+            {/* Soft Bottom Blur Strip for Static Image Seamless Transition */}
             {!isPanorama && !hasCarousel && !hasVideo && (
               <div
                 aria-hidden="true"
@@ -124,32 +124,24 @@ export function FeaturedProjects({ projects, onSelectProject }: FeaturedProjects
               </div>
             )}
 
-            {/* Subtle Readability Scrim Behind Overlaid Text */}
+            {/* Subtle Readability Scrim & Seamless Bottom Fade */}
             <div
               aria-hidden="true"
               className={`pointer-events-none absolute inset-x-0 bottom-0 ${
                 hasVideo
-                  ? 'h-56 sm:h-60 md:h-64 bg-gradient-to-t from-[#171717] from-20% via-[#171717]/75 via-55% to-transparent'
-                  : 'h-72 sm:h-80 md:h-96 bg-gradient-to-t from-[#171717] from-30% via-[#171717]/90 via-65% to-transparent'
+                  ? 'h-52 sm:h-56 md:h-64 bg-gradient-to-t from-[#171717] from-20% via-[#171717]/75 via-55% to-transparent'
+                  : 'h-60 sm:h-68 md:h-80 bg-gradient-to-t from-[#171717] from-25% via-[#171717]/85 via-60% to-transparent'
               }`}
             />
 
             {/* Project Overlay Info (pointer-events-none on wrapper so panorama/carousel stays interactive) */}
-            <div
-              className={`pointer-events-none relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 pt-24 ${
-                hasVideo
-                  ? 'pb-8 sm:pb-10 md:pb-14'
-                  : isFirst
-                    ? 'pb-12 sm:pb-16 md:pb-24'
-                    : 'pb-10 sm:pb-14 md:pb-20'
-              }`}
-            >
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-                <div className="max-w-2xl flex flex-col gap-2.5 sm:gap-3">
+            <div className="pointer-events-none relative z-10 w-full px-4 sm:px-6 md:px-8 pt-20 pb-10 sm:pb-12 md:pb-16">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6">
+                <div className="max-w-2xl flex flex-col gap-2 sm:gap-2.5">
                   <h2 className="text-[22px] leading-[28px] sm:text-[24px] sm:leading-[30px] md:text-[32px] md:leading-[38px] font-semibold tracking-[-0.02em] text-[#F5F5F4] [text-wrap:balance]">
                     {project.title}
                   </h2>
-                  <p className="text-[15px] leading-[24px] sm:text-[16px] sm:leading-[26px] text-[#D4D4D4]">
+                  <p className="text-[14px] leading-[22px] sm:text-[15px] sm:leading-[24px] text-[#D4D4D4]">
                     {project.summary}
                   </p>
                   <div className="pt-0.5 sm:pt-1">
