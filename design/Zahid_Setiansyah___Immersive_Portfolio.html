@@ -1,0 +1,423 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zahid Setiansyah — Unity Developer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#171717',
+            'canvas-elevated': '#1F1F1F',
+            'ink-primary': '#F5F5F4',
+            'ink-secondary': '#D4D4D4',
+            'ink-muted': '#A3A3A3',
+            'outline-subtle': '#2A2A2A',
+          },
+          fontFamily: {
+            'sans': ['"Inter"', 'sans-serif'],
+            'mono': ['"IBM Plex Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display': ['36px', { lineHeight: '42px', letterSpacing: '-0.025em', fontWeight: '600' }],
+            'display-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.02em', fontWeight: '600' }],
+            'project-title': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '600' }],
+            'project-title-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.015em', fontWeight: '600' }],
+            'section-title': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+            'item-title': ['16px', { lineHeight: '24px', letterSpacing: '-0.005em', fontWeight: '500' }],
+            'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+            'label': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+            'mono-md': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+            'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+          },
+          borderRadius: {
+            'none': '0px',
+            'sm': '2px',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .image-seam-fade {
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 76%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 76%, transparent 100%);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-canvas text-ink-primary font-sans antialiased selection:bg-ink-primary selection:text-canvas">
+
+  <!-- Compact Header -->
+  <header class="sticky top-0 z-40 bg-canvas border-b border-outline-subtle">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex flex-wrap items-center justify-between gap-4">
+      <a href="#top" class="text-label text-ink-primary hover:text-ink-secondary transition-colors">
+        Zahid Setiansyah
+      </a>
+      <nav aria-label="Primary navigation" class="flex flex-wrap items-center gap-4 sm:gap-6 md:gap-8">
+        <a href="#projects" class="text-label text-ink-secondary hover:text-ink-primary transition-colors">Projects</a>
+        <a href="#experience" class="text-label text-ink-secondary hover:text-ink-primary transition-colors">Experience</a>
+        <a href="#contact" class="text-label text-ink-secondary hover:text-ink-primary transition-colors">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Compact Introduction -->
+    <section aria-labelledby="intro-heading" class="max-w-7xl mx-auto px-6 md:px-10 pt-10 pb-8 md:pt-12 md:pb-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="flex flex-col gap-1.5">
+          <h1 id="intro-heading" class="text-display-mobile md:text-display text-ink-primary">
+            Zahid Setiansyah
+          </h1>
+          <p class="text-item-title text-ink-secondary">
+            Unity Developer
+          </p>
+          <p class="font-mono text-mono-sm text-ink-muted pt-1">
+            Indonesia · Open to Internship Opportunities
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-label text-ink-secondary hover:text-ink-primary underline underline-offset-4 transition-colors">
+            GitHub
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-label text-ink-secondary hover:text-ink-primary underline underline-offset-4 transition-colors">
+            LinkedIn
+          </a>
+          <a href="#contact" class="text-label text-ink-primary hover:text-ink-secondary underline underline-offset-4 transition-colors">
+            Download CV
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Continuous Featured Projects Canvas -->
+    <section id="projects" aria-label="Featured Projects" class="w-full">
+
+      <!-- Featured Project 01: Kelereng Kampung -->
+      <article class="relative w-full min-h-[540px] md:min-h-[700px] flex items-end overflow-hidden">
+        <!-- Sharp Full-Width Project Visual with Soft Edge Mask -->
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKT7-TwXsgx3Y7TVJmfWnhJxM9nZ5w-lLJkx7Nh_Fp706ywKUYoNxPHO1wzthPASoiUqidCHRrTeb3RG-aYpVaXP3-imKJ9z9Bqsta3Lmu5lOrHnqGD75mssc7kboiLrZMrF7wCJM-AfL641GGzQ-e-kjRbAQZLhRXdGP5M4jnwZwbdKtpQRDJ1f3iTrexpp6DM1zoyXItmCvL2hP-zl-7RQ8KNLpudkGFt2JstL_eU39PKPHZFNJdbLs_aNmJSBC3GxY" alt="Kelereng Kampung — Unity 3D traditional Indonesian marble game gameplay" class="image-seam-fade absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="5cde4e5cc76cfd50===../../images/kelereng_kampung_gameplay.jpg">
+
+        <!-- Soft Bottom Blur Strip for Seamless Canvas Transition (bottom 18% only) -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-32 md:h-44 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKT7-TwXsgx3Y7TVJmfWnhJxM9nZ5w-lLJkx7Nh_Fp706ywKUYoNxPHO1wzthPASoiUqidCHRrTeb3RG-aYpVaXP3-imKJ9z9Bqsta3Lmu5lOrHnqGD75mssc7kboiLrZMrF7wCJM-AfL641GGzQ-e-kjRbAQZLhRXdGP5M4jnwZwbdKtpQRDJ1f3iTrexpp6DM1zoyXItmCvL2hP-zl-7RQ8KNLpudkGFt2JstL_eU39PKPHZFNJdbLs_aNmJSBC3GxY" alt class="w-full h-full object-cover object-bottom blur-md scale-105 opacity-45" data-stitch-original-src="5cde4e5cc76cfd50===../../images/kelereng_kampung_gameplay.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/85 to-transparent"></div>
+        </div>
+
+        <!-- Subtle Readability Scrim Behind Overlaid Text -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-80 md:h-96 bg-gradient-to-t from-canvas from-25% via-canvas/90 via-60% to-transparent"></div>
+
+        <!-- Project 01 Overlay Info -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-16 md:pb-24 pt-24">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">01</span>
+              <span class="font-mono text-mono-sm text-ink-secondary">Unity · C# · Blender</span>
+            </div>
+            <h2 class="text-project-title-mobile md:text-project-title text-ink-primary">
+              Kelereng Kampung
+            </h2>
+            <p class="text-body-lg text-ink-secondary">
+              Traditional Indonesian marble game developed using Unity.
+            </p>
+            <div class="pt-1">
+              <button type="button" data-project-modal="kelereng" class="inline-flex items-center gap-1.5 text-label text-ink-primary hover:text-ink-secondary underline underline-offset-4 transition-colors">
+                <span>View Project Details</span>
+                <span class="material-symbols-outlined text-label" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Featured Project 02: Blender Lobby Environment (Blends seamlessly from Project 01) -->
+      <article class="relative w-full min-h-[540px] md:min-h-[700px] -mt-12 md:-mt-20 flex items-end overflow-hidden">
+        <!-- Sharp Full-Width Project Visual with Soft Edge Mask -->
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwoSXgpJFBOXxzsttAkx96VGJK8PahhXp7-XkVNYMpBHIQg_0hR2UIM8p3T7QfkkWT_afkrb5Lp4Wga9vXt0CJ-BhjkPbbcnV_dBiWo_sSmuNCwrTJpmLaWrpH0daM0w5H9DgRkhmoo-BzouOuFlpvtd26sOXL4VBLwZ9fLfXL5uCb8hhjPf-bwlQuyBWIoXvbcxFLsq79db-fnqCN9uBr3-JHfqUNIYfROspbwVPC6y0SFMdt-hljEvqEtr8Zo3CBg0Ie" alt="Lobby Environment — 3D architectural scene modeled and rendered in Blender" class="image-seam-fade absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="232301fead275685===../../images/blender_lobby_environment.jpg">
+
+        <!-- Top Gradient Blend from Previous Project -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 h-28 md:h-40 bg-gradient-to-b from-canvas via-canvas/60 to-transparent"></div>
+
+        <!-- Soft Bottom Blur Strip into Charcoal Canvas -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-32 md:h-44 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwoSXgpJFBOXxzsttAkx96VGJK8PahhXp7-XkVNYMpBHIQg_0hR2UIM8p3T7QfkkWT_afkrb5Lp4Wga9vXt0CJ-BhjkPbbcnV_dBiWo_sSmuNCwrTJpmLaWrpH0daM0w5H9DgRkhmoo-BzouOuFlpvtd26sOXL4VBLwZ9fLfXL5uCb8hhjPf-bwlQuyBWIoXvbcxFLsq79db-fnqCN9uBr3-JHfqUNIYfROspbwVPC6y0SFMdt-hljEvqEtr8Zo3CBg0Ie" alt class="w-full h-full object-cover object-bottom blur-md scale-105 opacity-45" data-stitch-original-src="232301fead275685===../../images/blender_lobby_environment.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/85 to-transparent"></div>
+        </div>
+
+        <!-- Subtle Readability Scrim Behind Overlaid Text -->
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-80 md:h-96 bg-gradient-to-t from-canvas from-25% via-canvas/90 via-60% to-transparent"></div>
+
+        <!-- Project 02 Overlay Info -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-10 pb-14 md:pb-20 pt-24">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">02</span>
+              <span class="font-mono text-mono-sm text-ink-secondary">Blender · 3D Modeling</span>
+            </div>
+            <h2 class="text-project-title-mobile md:text-project-title text-ink-primary">
+              Lobby Environment
+            </h2>
+            <p class="text-body-lg text-ink-secondary">
+              3D environment modeling and scene composition using Blender.
+            </p>
+            <div class="pt-1">
+              <button type="button" data-project-modal="lobby" class="inline-flex items-center gap-1.5 text-label text-ink-primary hover:text-ink-secondary underline underline-offset-4 transition-colors">
+                <span>View Project Details</span>
+                <span class="material-symbols-outlined text-label" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Other Projects (Compact Visual Grid) -->
+    <section aria-labelledby="other-projects-heading" class="max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-16 border-t border-outline-subtle">
+      <div class="flex items-baseline justify-between mb-8">
+        <h2 id="other-projects-heading" class="text-section-title text-ink-primary">
+          Other Projects
+        </h2>
+        <span class="font-mono text-mono-sm text-ink-muted tabular-nums">03 — 04</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Other Project 03 -->
+        <article class="flex flex-col gap-3">
+          <div class="aspect-video w-full overflow-hidden bg-canvas-elevated rounded-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCFVDbW1v9Q3-FA3-7l4TB2q1oKWZ8b-F19ygpBsT-5huvrQutM8-JJYo9AfUrmtkYBux0qUar7ettWouQKl7Q5WHfqmJiLnyqe1yT1KPSRCYQ4y23nBSUD9gEI5UAl00nIB9lWTJRiT-syU8iNFw3JUEf6TEaGoqXOUvsdpTPH403BZRA4GqB0yYijFM6OU5Piju-SdYhES8dlojDf7VtThLyadPhi-Uf5SJIRHmIiDX7bPYVAmWrnJfZkGz31_yZovm3dAA" alt="How Not to Be a Doctor — Low-poly medical simulation game screenshot" class="w-full h-full object-cover" data-stitch-original-src="58d983fff2958a65===../../images/how_not_to_be_doctor_thumb.jpg">
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 pt-1">
+            <h3 class="text-item-title text-ink-primary">How Not to Be a Doctor</h3>
+            <span class="font-mono text-mono-sm text-ink-muted">Unity · C# · Blender</span>
+          </div>
+          <p class="text-body-md text-ink-secondary">
+            Low-poly humorous medical simulation game with interactive examination tools.
+          </p>
+        </article>
+
+        <!-- Other Project 04 -->
+        <article class="flex flex-col gap-3">
+          <div class="aspect-video w-full overflow-hidden bg-canvas-elevated rounded-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAhC4WJdoGhLp-zvKpwx--ttKoVug2APDk8CjxwR9LFB4Lsr1swR6UE-TVmCh8gyZGaPRnCy-Xqoei0TXThWT1rabxcbuA_tm07F8FafmJBxwKHow1BJ1OUwW1TtFOQY9nYuxrUEMaOr_HpfmNwe5nkVPh1SCx3ZLT_fAOfsOeYhUFVsDsOMSJdjLHBDJH0Ee0j3rC_U9hMM-tAhLGDPU1RMXQNF9blS8wNVaIMNexOGkyUdF-SGpzoNqB--nuV4JDwdZM" alt="Procedural Terrain Prototype — Unity 3D terrain generation viewport" class="w-full h-full object-cover" data-stitch-original-src="610fb39fd46f2e2b===../../images/procedural_terrain_thumb.jpg">
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4 pt-1">
+            <h3 class="text-item-title text-ink-primary">Procedural Terrain Prototype</h3>
+            <span class="font-mono text-mono-sm text-ink-muted">Unity · C#</span>
+          </div>
+          <p class="text-body-md text-ink-secondary">
+            Noise-driven mesh generation and terraced elevation shader study in Unity.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Compact Experience & Technical Skills -->
+    <section id="experience" aria-labelledby="experience-heading" class="max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-16 border-t border-outline-subtle">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <!-- Chronological Experience -->
+        <div class="lg:col-span-8 flex flex-col gap-8">
+          <h2 id="experience-heading" class="text-section-title text-ink-primary">
+            Experience
+          </h2>
+
+          <div class="flex flex-col gap-8">
+            <article class="flex flex-col gap-2 pb-8 border-b border-outline-subtle">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h3 class="text-item-title text-ink-primary">Unity Developer Intern</h3>
+                  <p class="font-mono text-mono-sm text-ink-muted">IPTEC, Depok (On-site)</p>
+                </div>
+                <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">Aug 2026 – December 2026</span>
+              </div>
+              <ul class="list-disc pl-5 flex flex-col gap-1.5 text-body-md text-ink-secondary pt-1">
+                <li>Shipped an immersive circus installation for Black Owl’s large curved venue displays, owning Unity (C#) scripting, Blender modeling, lighting and animation; scanned drawings of five animal templates become the textures of 3D animals in the live scene.</li>
+                <li>Rolled it out to every Black Owl branch in Indonesia, reworking layout, scaling and composition for each display size and matching on-site lighting to the Unity editor; delivered a Christmas version by swapping only decorations and lighting.</li>
+                <li>Built a glass-pyramid hologram display in Blender and Unity, correcting mirrored reflections across the four views and raising visibility in bright rooms with a black background and higher contrast.</li>
+                <li>Built an internal face-swap project (ceiling webcam, external face-swap API, large monitor) that skips photos with no detected face to keep running.</li>
+                <li>Built a Harry Potter-style VR spell-casting prototype and the lobby for a VR Hajj simulation (Blender to Unity).</li>
+              </ul>
+            </article>
+
+            <article class="flex flex-col gap-2">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h3 class="text-item-title text-ink-primary">Game Developer</h3>
+                  <p class="font-mono text-mono-sm text-ink-muted">Cartesyx Studio, Remote</p>
+                </div>
+                <span class="font-mono text-mono-sm text-ink-secondary tabular-nums">Jul 2026 – December 2026</span>
+              </div>
+              <ul class="list-disc pl-5 flex flex-col gap-1.5 text-body-md text-ink-secondary pt-1">
+                <li>Built the character customization menu for a casual mobile game in development (hair, eyebrows, mouth, skin tone, shirt, pants, sandals), owning 3D art, UI and Unity implementation; every choice updates the 3D character instantly.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="lg:col-span-4 flex flex-col gap-8">
+          <h2 class="text-section-title text-ink-primary">
+            Technical Skills
+          </h2>
+
+          <div class="flex flex-col gap-6">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-mono text-mono-sm text-ink-muted uppercase">Game Development</span>
+              <p class="text-body-lg text-ink-primary">Unity, C#</p>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <span class="font-mono text-mono-sm text-ink-muted uppercase">3D &amp; Modeling</span>
+              <p class="text-body-lg text-ink-primary">Blender</p>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <span class="font-mono text-mono-sm text-ink-muted uppercase">Development Tools</span>
+              <p class="text-body-lg text-ink-primary">Git, Visual Studio</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Minimal Contact -->
+    <section id="contact" aria-labelledby="contact-heading" class="max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-16 border-t border-outline-subtle">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-1.5">
+          <h2 id="contact-heading" class="text-section-title text-ink-primary">
+            Contact
+          </h2>
+          <a href="mailto:zahid.setiansyah@email.com" class="text-body-lg text-ink-secondary hover:text-ink-primary underline underline-offset-4 transition-colors w-fit">
+            zahid.setiansyah@email.com
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-label text-ink-secondary hover:text-ink-primary underline underline-offset-4 transition-colors">
+            GitHub
+          </a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-label text-ink-secondary hover:text-ink-primary underline underline-offset-4 transition-colors">
+            LinkedIn
+          </a>
+          <a href="#cv-download" class="text-label text-ink-primary hover:text-ink-secondary underline underline-offset-4 transition-colors">
+            Download CV
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="border-t border-outline-subtle">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+      <p class="font-mono text-mono-sm text-ink-muted">© 2026 Zahid Setiansyah</p>
+      <p class="font-mono text-mono-sm text-ink-muted">Unity Developer</p>
+    </div>
+  </footer>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 bg-canvas/85 flex items-center justify-center p-6" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-2xl bg-canvas-elevated border border-outline-subtle rounded-sm p-6 md:p-8 flex flex-col gap-5">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-outline-subtle">
+        <div>
+          <span id="modal-meta" class="font-mono text-mono-sm text-ink-secondary"></span>
+          <h3 id="modal-title" class="text-section-title text-ink-primary mt-1"></h3>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close dialog" class="p-1.5 text-ink-secondary hover:text-ink-primary border border-outline-subtle rounded-sm transition-colors">
+          <span class="material-symbols-outlined text-section-title" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="modal-desc" class="text-body-md text-ink-secondary"></p>
+      <ul id="modal-notes" class="list-disc pl-5 flex flex-col gap-1.5 text-body-md text-ink-primary"></ul>
+      <div class="pt-4 border-t border-outline-subtle flex items-center justify-between gap-4">
+        <span id="modal-tech" class="font-mono text-mono-sm text-ink-muted"></span>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-label text-ink-primary hover:text-ink-secondary underline underline-offset-4">
+          GitHub Repository
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var details = {
+        kelereng: {
+          meta: '01 · Personal Project',
+          title: 'Kelereng Kampung',
+          desc: 'Traditional Indonesian marble game developed using Unity, translating classic street-marble physics and turn-based rules into a playable 3D environment.',
+          tech: 'Unity · C# · Blender',
+          notes: [
+            'Implemented physics-based marble launching, collision response, and ground friction tuning in C#.',
+            'Modeled village courtyard props and marble assets in Blender.',
+            'Structured game state management for turn sequencing, scoring, and round resets.'
+          ]
+        },
+        lobby: {
+          meta: '02 · 3D Environment',
+          title: 'Lobby Environment',
+          desc: 'Architectural 3D lobby environment modeled, textured, and lit in Blender with an emphasis on spatial composition and natural lighting.',
+          tech: 'Blender · 3D Modeling',
+          notes: [
+            'Constructed modular architectural geometry including skylight beams, reception desk, and timber paneling.',
+            'Configured Cycles lighting and material roughness maps for realistic surface response.',
+            'Optimized scene hierarchy and polycount for real-time engine import readiness.'
+          ]
+        }
+      };
+
+      var modal = document.getElementById('project-modal');
+      var mMeta = document.getElementById('modal-meta');
+      var mTitle = document.getElementById('modal-title');
+      var mDesc = document.getElementById('modal-desc');
+      var mNotes = document.getElementById('modal-notes');
+      var mTech = document.getElementById('modal-tech');
+      var closeBtn = document.getElementById('modal-close');
+
+      document.querySelectorAll('[data-project-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var item = details[btn.getAttribute('data-project-modal')];
+          if (!item) return;
+          mMeta.textContent = item.meta;
+          mTitle.textContent = item.title;
+          mDesc.textContent = item.desc;
+          mTech.textContent = item.tech;
+          mNotes.innerHTML = '';
+          item.notes.forEach(function (n) {
+            var li = document.createElement('li');
+            li.textContent = n;
+            mNotes.appendChild(li);
+          });
+          modal.hidden = false;
+        });
+      });
+
+      closeBtn.addEventListener('click', function () { modal.hidden = true; });
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) modal.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>
