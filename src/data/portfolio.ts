@@ -197,9 +197,16 @@ export const PROJECTS: ProjectItem[] = [
       'Built a dynamic Unity (C#) content-loading system so new items and 3D models are downloaded automatically from a server without recompiling the app.',
       'Paired the projection with an interactive touchscreen selector allowing museum visitors to browse and switch displayed 3D artifacts.',
     ],
-    imageUrl: '/assets/aistudio/image_acc0ce85.png',
+    imageUrl: '/assets/aistudio/hologram_poster.webp',
     imageAlt:
-      'Hologram Box — Visitors viewing the floating 3D hologram projection at Museum Subang',
+      'Hologram Box — Floating 3D building hologram projected inside the glass pyramid',
+    mediaPosition: 'object-[50%_22%]',
+    video: {
+      desktopUrl: '/assets/aistudio/hologram_desktop.mp4',
+      mobileUrl: '/assets/aistudio/hologram_mobile.mp4',
+      fallbackUrl: '/assets/aistudio/hologram_073d8c48.mp4',
+      posterUrl: '/assets/aistudio/hologram_poster.webp',
+    },
     carousel: [
       {
         url: '/assets/aistudio/image_acc0ce85.png',
