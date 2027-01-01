@@ -76,7 +76,7 @@ export const PROJECTS: ProjectItem[] = [
     video: {
       desktopUrl: '/assets/aistudio/kelereng_desktop.mp4',
       mobileUrl: '/assets/aistudio/kelereng_mobile.mp4',
-      fallbackUrl: '/assets/aistudio/porto-web_efd9694e.mp4',
+      fallbackUrl: '/assets/aistudio/kelereng_desktop.mp4',
       posterUrl: '/assets/aistudio/kelereng_poster.webp',
     },
     repoUrl: 'https://github.com',
@@ -104,7 +104,7 @@ export const PROJECTS: ProjectItem[] = [
     video: {
       desktopUrl: '/assets/aistudio/circus_desktop.mp4?v=2',
       mobileUrl: '/assets/aistudio/circus_mobile.mp4?v=2',
-      fallbackUrl: '/assets/aistudio/WhatsApp_Video_2026-12-23_at_15.11.43_b7608d83.mp4',
+      fallbackUrl: '/assets/aistudio/circus_desktop.mp4?v=2',
       posterUrl: '/assets/aistudio/circus_poster.webp?v=2',
     },
     carousel: [
@@ -143,7 +143,7 @@ export const PROJECTS: ProjectItem[] = [
     video: {
       desktopUrl: '/assets/aistudio/christmas_desktop.mp4',
       mobileUrl: '/assets/aistudio/christmas_mobile.mp4',
-      fallbackUrl: '/assets/aistudio/2026-12-26_13-46-35_a9032461.mp4',
+      fallbackUrl: '/assets/aistudio/christmas_desktop.mp4',
       posterUrl: '/assets/aistudio/christmas_poster.webp',
     },
     carousel: [
@@ -158,27 +158,38 @@ export const PROJECTS: ProjectItem[] = [
     featured: true,
   },
   {
-    id: 'lobby',
+    id: 'sliding-screen',
     index: '04',
-    category: '3D Environment · 360° Panorama',
-    title: 'Lobby Environment',
-    summary: '3D environment modeling and scene composition using Blender.',
+    category: 'Interactive Installation',
+    title: 'Interactive Sliding Screen',
+    summary:
+      'Track-mounted interactive sliding touchscreen display for Universitas Pertahanan RI.',
     description:
-      'Architectural 3D lobby environment modeled, textured, and lit in Blender with an emphasis on spatial composition and warm interior lighting.',
-    techStack: ['Blender', '3D Modeling'],
+      'An interactive wall-mounted sliding touchscreen installation for Universitas Pertahanan RI. Visitors slide the vertical display along the horizontal track to reveal synchronized chapters and tap directly on-screen to explore campus profiles, milestones, faculties, leadership, and institutional history.',
+    techStack: ['Unity', 'C#', 'UI/UX'],
     notes: [
-      'Constructed modular architectural geometry including curved ceiling soffits, arched windows, brick columns, and reception desks.',
-      'Configured Cycles lighting and material roughness maps for realistic surface response across timber, carpet, and stone.',
-      'Rendered as an 8K 360° equirectangular panorama and optimized for real-time engine import readiness.',
+      'Synchronized on-screen chapters with horizontal sliding movement along the printed wall timeline backdrop.',
+      'Built responsive touchscreen overlays covering milestones, campus profile, vision and mission, faculties, leadership, and university history.',
+      'Designed high-contrast portrait layouts optimized for standing visitors interacting with a large-format display.',
     ],
-    imageUrl: '/assets/aistudio/03_Lobby_Barat_8K_8db8d555.jpg',
+    imageUrl: '/assets/aistudio/sliding_screen_thumb.webp',
     imageAlt:
-      'Lobby Environment — Interactive 360-degree 3D architectural lobby modeled and rendered in Blender',
-    panorama: {
-      previewUrl: '/assets/aistudio/03_Lobby_Barat_4K.webp',
-      hdUrl: '/assets/aistudio/03_Lobby_Barat_8K.webp',
-      fallbackUrl: '/assets/aistudio/03_Lobby_Barat_8K_8db8d555.jpg',
+      'Interactive Sliding Screen — Zahid standing beside the track-mounted Universitas Pertahanan RI sliding touchscreen display',
+    mediaPosition: 'object-[50%_28%]',
+    video: {
+      desktopUrl: '/assets/aistudio/sliding_screen_desktop.mp4',
+      mobileUrl: '/assets/aistudio/sliding_screen_mobile.mp4',
+      fallbackUrl: '/assets/aistudio/sliding_screen_desktop.mp4',
+      posterUrl: '/assets/aistudio/sliding_screen_thumb.webp',
     },
+    carousel: [
+      {
+        url: '/assets/aistudio/sliding_screen_thumb.webp',
+        alt: 'Interactive Sliding Screen — Track-mounted interactive touchscreen installation at Universitas Pertahanan RI',
+        objectPosition: 'object-[50%_28%]',
+        caption: 'On-site installation at Universitas Pertahanan RI',
+      },
+    ],
     repoUrl: 'https://github.com',
     featured: true,
   },
@@ -204,7 +215,7 @@ export const PROJECTS: ProjectItem[] = [
     video: {
       desktopUrl: '/assets/aistudio/hologram_desktop.mp4',
       mobileUrl: '/assets/aistudio/hologram_mobile.mp4',
-      fallbackUrl: '/assets/aistudio/hologram_073d8c48.mp4',
+      fallbackUrl: '/assets/aistudio/hologram_desktop.mp4',
       posterUrl: '/assets/aistudio/hologram_poster.webp',
     },
     carousel: [
@@ -221,6 +232,31 @@ export const PROJECTS: ProjectItem[] = [
         caption: 'Front view of the glass-pyramid display and touchscreen selector',
       },
     ],
+    repoUrl: 'https://github.com',
+    featured: true,
+  },
+  {
+    id: 'lobby',
+    index: '06',
+    category: '3D Environment · 360° Panorama',
+    title: 'Lobby Environment',
+    summary: '3D environment modeling and scene composition using Blender.',
+    description:
+      'Architectural 3D lobby environment modeled, textured, and lit in Blender with an emphasis on spatial composition and warm interior lighting.',
+    techStack: ['Blender', '3D Modeling'],
+    notes: [
+      'Constructed modular architectural geometry including curved ceiling soffits, arched windows, brick columns, and reception desks.',
+      'Configured Cycles lighting and material roughness maps for realistic surface response across timber, carpet, and stone.',
+      'Rendered as a 4K 360° equirectangular panorama and optimized for real-time engine import readiness.',
+    ],
+    imageUrl: '/assets/aistudio/lobby_360_4k.webp',
+    imageAlt:
+      'Lobby Environment — Interactive 360-degree 3D architectural lobby modeled and rendered in Blender',
+    panorama: {
+      previewUrl: '/assets/aistudio/lobby_360_preview.webp',
+      hdUrl: '/assets/aistudio/lobby_360_4k.webp',
+      fallbackUrl: '/assets/aistudio/lobby_360_4k.webp',
+    },
     repoUrl: 'https://github.com',
     featured: true,
   },
